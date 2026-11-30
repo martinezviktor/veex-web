@@ -41,14 +41,6 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-    /* brillo morado de fondo */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 38%, rgba(124, 58, 237, 0.18), transparent 55%);
-      pointer-events: none;
-    }
     main {
       flex: 1;
       display: flex;
@@ -59,43 +51,7 @@
       padding: 80px 16px 40px;
       position: relative;
     }
-    .logo {
-      font-family: 'Archivo', 'Jost', sans-serif;
-      font-weight: 900;
-      font-size: clamp(72px, 18vw, 140px);
-      line-height: 1;
-      letter-spacing: 0;
-      white-space: nowrap;
-      color: #fff;
-    }
-    /* letras pegadas en un solo bloque (igual que en la app); la E lleva el palo del centro un pelito recortado */
-    .logo i {
-      font-style: normal;
-      display: inline-block;
-      line-height: 1;
-      padding: 0.15em 0;
-      margin: -0.15em 0;
-      /* brillo: de blanco arriba a gris claro abajo */
-      background-image: linear-gradient(to bottom, #ffffff 33%, #c2c3ca 78%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-    }
-    .logo .e { margin-left: -0.13em; }
-    .logo .e2 { margin-left: -0.15em; }
-    .logo .x { margin-left: -0.13em; }
-    /* la fuente del logo trae la palabra VEEX como una sola figura (letras pegadas y con medidas parejas) */
-    @font-face { font-family: 'Veex Logo'; src: url('veex-logo.otf?v=4') format('opentype'); font-weight: 100 900; font-display: swap; }
-    .logo i { font-family: 'Veex Logo', 'Archivo', 'Jost', sans-serif; }
-    /* el punto del logo oficial (4 nov 2026): 249/688 del alto de las letras, pegado a la X, morado liso sin brillo */
-    .logo span {
-      display: inline-block;
-      width: 0.25em;
-      height: 0.25em;
-      margin-left: 0.03em;
-      background: var(--purple);
-    }
+    /* Fondo negro liso y sin brillo; el estilo viejo del logo en letras se quitó (ronda 7, 30 nov: sin degradados) */
     /* Logo animado (Vic, 4 nov): VEEX. -> VEEX+ -> VEEX PRO, en bucle y grande. Fondo transparente, las letras no se mueven */
     .logo-animado { display: block; width: min(92vw, 930px); height: auto; }
     .soon {

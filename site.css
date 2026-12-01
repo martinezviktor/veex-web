@@ -216,7 +216,9 @@ section { padding: 120px 0; border-top: 1px solid var(--border); position: relat
 .historia p { color: var(--text2); margin-bottom: 16px; }
 .valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 90px; }
 .empresa { margin-top: 90px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding: 44px; background: var(--cream); color: #0a0a0a; }
-.empresa b.hhs { font: 900 40px/1 'Archivo', sans-serif; text-transform: uppercase; letter-spacing: -.5px; }
+.empresa .hhs-marca { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.empresa .hhs-logo { width: 340px; max-width: 100%; height: auto; }
+.empresa .hhs-sub { font: 700 12px 'Jost', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #555; margin-top: 12px; padding-left: 3px; }
 .empresa p { color: #333; }
 .contacto { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; margin-top: 70px; }
 .dato { padding: 26px 0; border-top: 1px solid var(--border); }

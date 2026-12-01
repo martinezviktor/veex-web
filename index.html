@@ -2,136 +2,342 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Seguridad (auditoría, pendiente 5). GitHub Pages no deja poner cabeceras: lo que se puede va como meta.
-       Si se cambia el <script> de abajo, hay que recalcular su sha256 aquí o dejará de correr. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rWQmG8GBNeGWkIZari/t/3JyeeLsRI853B95QUDQ5ts='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Seguridad: GitHub Pages no deja poner cabeceras; lo que se puede va como meta. El JavaScript vive en site.js
+       (script-src 'self'), así no hay que recalcular hashes. connect-src: solo Supabase (lista de espera y contacto) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://btnrudwrkaaawvimpcqm.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>VEEX — Coming soon</title>
-  <meta name="description" content="VEEX — Coming soon.">
+  <title>VEEX — The marketplace for collectors</title>
+  <meta name="description" content="VEEX is the marketplace for collectors: buy, sell and trade collectibles with protected payments, verified sellers and shipping labels in the app. A product of Hollow House Studios LLC.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=8">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=8">
-  <meta property="og:title" content="VEEX — Coming soon">
-  <meta property="og:description" content="Coming soon.">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="VEEX — The marketplace for collectors">
+  <meta property="og:description" content="Buy, sell and trade collectibles with protected payments and verified sellers.">
   <meta property="og:url" content="https://veexapp.com">
   <meta property="og:image" content="https://veexapp.com/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --bg2: #141414;
-      --text: #ffffff;
-      --text2: #aaaaaa;
-      --text3: #666666;
-      --border: #2a2a2a;
-      --purple: #7C3AED;
-      --green: #00C389;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 80px 16px 40px;
-      position: relative;
-    }
-    /* Fondo negro liso y sin brillo; el estilo viejo del logo en letras se quitó (ronda 7, 30 nov: sin degradados) */
-    /* Logo animado (Vic, 4 nov): VEEX. -> VEEX+ -> VEEX PRO, en bucle y grande. Fondo transparente, las letras no se mueven */
-    .logo-animado { display: block; width: min(92vw, 930px); height: auto; }
-    .soon {
-      margin-top: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--green);
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 8px 16px;
-    }
-    .soon::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      background: var(--green);
-      animation: blink 1.4s steps(2, start) infinite;
-    }
-    @keyframes blink { to { visibility: hidden; } }
-    .links {
-      margin-top: 40px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg2);
-      padding: 12px 20px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .links a:hover { border-color: var(--purple); background: #1a1426; }
-    .links svg { width: 18px; height: 18px; fill: currentColor; }
-    footer {
-      text-align: center;
-      color: #b3b3b3;
-      font-size: 12px;
-      line-height: 1.5;
-      padding: 24px 16px 32px;
-      position: relative;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
-  <main>
-    <img class="logo-animado" src="veex-animado.webp?v=1" alt="VEEX" width="1860" height="439">
 
-    <div class="soon"><b>Coming soon</b></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="#home" aria-label="VEEX home"><img src="img/veex-punto-oscuro.svg" alt="VEEX" width="140" height="30"></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn btn-morado" href="#waitlist">Join waitlist</a>
+    <button class="nav-menu" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i></button>
+  </div>
+</header>
 
-    <div class="links">
-      <a href="https://instagram.com/veexapp" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2.2c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.4a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4zm0 6.9a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zm5.3-7.1a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
-        @veexapp
-      </a>
-      <a href="mailto:hello@veexapp.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>
-        hello@veexapp.com
-      </a>
+<main>
+  <!-- ============ PORTADA ============ -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <span class="pill">Launching soon · iOS, Android &amp; web</span>
+        <h1>The marketplace<br>for <span class="morado">collectors</span><span class="punto"></span></h1>
+        <p class="lead">Buy, sell and trade the things you collect, from vinyl and trading cards to sneakers and watches. Payments are protected until delivery, sellers get verified, and shipping labels print right from the app.</p>
+        <div class="hero-botones">
+          <a class="btn btn-morado" href="#waitlist">Join the waitlist</a>
+          <a class="btn btn-borde" href="#how">See how it works</a>
+        </div>
+        <div class="hero-datos">
+          <div><b>12</b><span>Categories</span></div>
+          <div><b>48 h</b><span>To report a problem</span></div>
+          <div><b>100%</b><span>Protected payments</span></div>
+        </div>
+      </div>
+      <div class="escena" aria-hidden="true">
+        <div class="pixeles">
+          <i style="left:2%;top:6%"></i><i style="left:94%;top:2%"></i><i style="left:98%;top:48%"></i>
+          <i style="left:0;top:58%"></i><i style="left:58%;top:96%"></i><i style="left:40%;top:0"></i>
+        </div>
+        <div class="laptop">
+          <div class="laptop-pantalla"><img src="img/cap-compu-tienda.jpg" alt=""></div>
+          <div class="laptop-base"></div>
+        </div>
+        <div class="telefono t1"><img src="img/cap-tienda.jpg" alt=""></div>
+        <div class="telefono t2"><img src="img/cap-compra.jpg" alt=""></div>
+      </div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    © <span id="year">2026</span> Hollow House Studios LLC<br>
-    VEEX™ is a trademark of Hollow House Studios LLC.
-  </footer>
+  <!-- ============ CINTA ============ -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-pista" id="cinta"></div>
+  </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear()
-  </script>
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how">
+    <div class="wrap">
+      <div class="cabeza revela">
+        <div>
+          <div class="kicker">How it works</div>
+          <h2 class="titulo">Three steps.<br>Every deal<span class="punto"></span></h2>
+        </div>
+        <p class="lead">Whether you are buying your next grail, selling a duplicate or swapping with a collector across the world, it works the same way.</p>
+      </div>
+      <div class="pestanas revela" role="tablist">
+        <button type="button" role="tab" class="is-on" data-panel="buy" aria-selected="true">Buy</button>
+        <button type="button" role="tab" data-panel="sell" aria-selected="false">Sell</button>
+        <button type="button" role="tab" data-panel="trade" aria-selected="false">Trade</button>
+      </div>
+      <div class="como">
+        <div>
+          <div class="pasos panel" data-panel="buy">
+            <div class="paso"><div class="paso-num">01</div><div><h3>Find it</h3><p>Search by category, condition, grade or pressing. Save a wishlist and get an alert the moment a match is listed.</p></div></div>
+            <div class="paso"><div class="paso-num">02</div><div><h3>Pay protected</h3><p>Pick the shipping you want and pay through VEEX. Your money waits with us, not with the seller.</p></div></div>
+            <div class="paso"><div class="paso-num">03</div><div><h3>Confirm delivery</h3><p>Track the package. When it arrives you have 48 hours to report a problem before the seller is paid.</p></div></div>
+          </div>
+          <div class="pasos panel" data-panel="sell" hidden>
+            <div class="paso"><div class="paso-num">01</div><div><h3>List your piece</h3><p>Photos, condition and details built for each category: grader and grade for cards, pressing for vinyl, size and SKU for sneakers.</p></div></div>
+            <div class="paso"><div class="paso-num">02</div><div><h3>Print the label</h3><p>When it sells, buy and print the shipping label in the app. Tracking is added for you.</p></div></div>
+            <div class="paso"><div class="paso-num">03</div><div><h3>Get paid</h3><p>Once the buyer confirms delivery, the payment goes straight to your bank through Stripe.</p></div></div>
+          </div>
+          <div class="pasos panel" data-panel="trade" hidden>
+            <div class="paso"><div class="paso-num">01</div><div><h3>Offer a trade</h3><p>Not just cash: offer one or more pieces from your collection for something you want.</p></div></div>
+            <div class="paso"><div class="paso-num">02</div><div><h3>Agree in chat</h3><p>Talk it through, send photos and settle the details with the other collector.</p></div></div>
+            <div class="paso"><div class="paso-num">03</div><div><h3>Ship &amp; review</h3><p>Both ship, both confirm, both leave a review. Every trade builds your reputation, anywhere in the world.</p></div></div>
+          </div>
+        </div>
+        <div class="como-tel revela">
+          <div class="telefono"><img id="como-img" src="img/cap-compra.jpg" alt="VEEX app: checkout with shipping options"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <div class="wrap">
+      <div class="cabeza revela">
+        <div>
+          <div class="kicker">Features</div>
+          <h2 class="titulo">Built for<br>collectors<span class="punto"></span></h2>
+        </div>
+        <p class="lead">Everything a collector needs to buy, sell, show and trade with confidence, in one app.</p>
+      </div>
+      <div class="bento">
+        <div class="carta carta-grande revela">
+          <div class="texto">
+            <div class="carta-ic"><img src="img/ic-shield.svg" alt=""></div>
+            <h3>Protected payments</h3>
+            <p>Your payment waits with VEEX until the item is delivered. If something is wrong, report it within 48 hours and we step in. Sellers are paid only after delivery is confirmed.</p>
+            <div class="etiqueta-verde">VEEX Protected</div>
+          </div>
+          <div class="mini-tel"><img src="img/cap-compra.jpg" alt="VEEX checkout"></div>
+        </div>
+        <div class="carta revela">
+          <div class="carta-ic"><img src="img/ic-check.svg" alt=""></div>
+          <h3>Verified</h3>
+          <p>The ✓ next to a name means the seller confirmed their phone, completed 5 sales with good reviews and verified their ID.</p>
+        </div>
+        <div class="carta revela">
+          <div class="carta-ic"><img src="img/ic-truck.svg" alt=""></div>
+          <h3>Shipping labels</h3>
+          <p>Compare USPS and UPS rates, buy the label and print it from the app. Tracking updates the order on its own.</p>
+        </div>
+        <div class="carta revela">
+          <div class="carta-ic"><img src="img/ic-chest.svg" alt=""></div>
+          <h3>Your Vault</h3>
+          <p>Catalog your whole collection, show it on your profile and keep track of what it is worth.</p>
+        </div>
+        <div class="carta carta-acento revela">
+          <div class="carta-ic"><img src="img/ic-market.svg" alt=""></div>
+          <h3>Store Pro</h3>
+          <p>Your own store with a banner made from what you sell, pinned pieces, drops, preorders and a link to share.</p>
+        </div>
+        <div class="carta revela">
+          <div class="carta-ic"><img src="img/ic-trade.svg" alt=""></div>
+          <h3>Trades worldwide</h3>
+          <p>Swap pieces with collectors in any country. Sales launch in the US first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORÍAS ============ -->
+  <section id="categories">
+    <div class="wrap">
+      <div class="cabeza revela">
+        <div>
+          <div class="kicker">Categories</div>
+          <h2 class="titulo">Whatever<br>you collect<span class="punto"></span></h2>
+        </div>
+        <p class="lead">Each category has its own details, so a first pressing, a PSA 10 or a deadstock pair is described the way collectors expect.</p>
+      </div>
+      <div class="cats">
+        <div class="cat revela"><img src="img/cat-music.svg" alt=""><span>Music</span></div>
+        <div class="cat revela"><img src="img/cat-cards.svg" alt=""><span>Cards &amp; TCG</span></div>
+        <div class="cat revela"><img src="img/cat-sneakers.svg" alt=""><span>Sneakers</span></div>
+        <div class="cat revela"><img src="img/cat-sports.svg" alt=""><span>Sports</span></div>
+        <div class="cat revela"><img src="img/cat-figures.svg" alt=""><span>Toys &amp; Figures</span></div>
+        <div class="cat revela"><img src="img/cat-watches.svg" alt=""><span>Watches</span></div>
+        <div class="cat revela"><img src="img/cat-games.svg" alt=""><span>Games</span></div>
+        <div class="cat revela"><img src="img/cat-comics.svg" alt=""><span>Books &amp; Comics</span></div>
+        <div class="cat revela"><img src="img/cat-coins.svg" alt=""><span>Coins</span></div>
+        <div class="cat revela"><img src="img/cat-film.svg" alt=""><span>Film &amp; TV</span></div>
+        <div class="cat revela"><img src="img/cat-retrotech.svg" alt=""><span>Retro Tech</span></div>
+        <div class="cat revela"><img src="img/cat-general.svg" alt=""><span>General</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLANES ============ -->
+  <section id="plans">
+    <div class="wrap">
+      <div class="cabeza revela">
+        <div>
+          <div class="kicker">Plans</div>
+          <h2 class="titulo">Free to start<span class="punto"></span></h2>
+        </div>
+        <div class="interruptor" role="group" aria-label="Billing period">
+          <button type="button" data-periodo="monthly">Monthly</button>
+          <button type="button" class="is-on" data-periodo="yearly">Yearly <small>Save 18%</small></button>
+        </div>
+      </div>
+      <div class="planes">
+        <div class="plan revela">
+          <div class="plan-logo"><span class="free">Free</span></div>
+          <div class="precio">$0<small>forever</small></div>
+          <div class="precio-nota">Everything you need to buy, sell and trade.</div>
+          <div class="comision"><span>Seller fee</span><b>10%</b></div>
+          <ul>
+            <li>Buy, sell and trade in every category</li>
+            <li>Protected payments and shipping labels</li>
+            <li>Vault with 25 items per category</li>
+            <li>Up to 6 photos per listing</li>
+            <li>Chat, forum, groups and Gallery</li>
+          </ul>
+          <a class="btn btn-borde" href="#waitlist">Join waitlist</a>
+        </div>
+        <div class="plan revela">
+          <div class="plan-logo"><img src="img/veex-plus-oscuro.svg" alt="VEEX+"></div>
+          <div class="precio" data-mensual="$3.99" data-anual="$39"><span class="monto">$39</span><small class="unidad">/ year</small></div>
+          <div class="precio-nota">14-day free trial, no card needed.</div>
+          <div class="comision"><span>Seller fee</span><b>8%</b></div>
+          <ul>
+            <li>Payments released 48 h after delivery</li>
+            <li>Featured spot in the Market and Gallery</li>
+            <li>Wishlist alerts the moment a match is listed</li>
+            <li>Unlimited Vault and collection value</li>
+            <li>Up to 12 photos, medals, avatars and stickers</li>
+          </ul>
+          <a class="btn btn-borde" href="#waitlist">Join waitlist</a>
+        </div>
+        <div class="plan plan-pro revela">
+          <span class="plan-cinta">For sellers</span>
+          <div class="plan-logo"><img src="img/veex-pro-oscuro.svg" alt="VEEX PRO"></div>
+          <div class="precio" data-mensual="$9.99" data-anual="$99"><span class="monto">$99</span><small class="unidad">/ year</small></div>
+          <div class="precio-nota" data-mensual="Everything in VEEX+, built for stores." data-anual="Pro Day One: $79 the first year for the first 100 members.">Pro Day One: $79 the first year for the first 100 members.</div>
+          <div class="comision"><span>Seller fee</span><b>6%</b></div>
+          <ul>
+            <li>Your own Pro store, organized by category</li>
+            <li>Paid to your bank the same day</li>
+            <li>3 bumps a week and seller stats</li>
+            <li>Drops, preorders and commissions</li>
+            <li>PRO badge and everything in VEEX+</li>
+          </ul>
+          <a class="btn btn-morado" href="#waitlist">Join waitlist</a>
+        </div>
+      </div>
+      <p class="planes-nota">Seller fees apply to protected sales (minimum $1.50). Card processing (2.9% + $0.30) is the same on every plan. Prices in USD.</p>
+    </div>
+  </section>
+
+  <!-- ============ CAPTURAS ============ -->
+  <section id="screens">
+    <div class="wrap">
+      <div class="cabeza revela">
+        <div>
+          <div class="kicker">The app</div>
+          <h2 class="titulo">See it<br>in action<span class="punto"></span></h2>
+        </div>
+        <p class="lead">VEEX runs on iPhone, Android and the web, with the same account everywhere.</p>
+      </div>
+      <div class="carrusel revela">
+        <div>
+          <div class="carrusel-lista" role="tablist">
+            <button type="button" class="is-on" data-diapo="0"><b>Stores on the web</b><span>A Pro store on a laptop: banner, verified seller, listings by category.</span></button>
+            <button type="button" data-diapo="1"><b>Checkout</b><span>Live USPS and UPS rates and the total before you pay.</span></button>
+            <button type="button" data-diapo="2"><b>Profiles</b><span>Languages, shipping, creations and reputation at a glance.</span></button>
+            <button type="button" data-diapo="3"><b>Stores on your phone</b><span>The same store, made for one hand.</span></button>
+          </div>
+          <div class="carrusel-barra"><i id="barra"></i></div>
+        </div>
+        <div class="carrusel-escena">
+          <div class="diapo is-on"><div class="laptop"><div class="laptop-pantalla"><img src="img/cap-compu-tienda.jpg" alt="A VEEX Pro store on desktop"></div><div class="laptop-base"></div></div></div>
+          <div class="diapo"><div class="telefono"><img src="img/cap-compra.jpg" alt="Checkout with shipping options"></div></div>
+          <div class="diapo"><div class="telefono"><img src="img/cap-perfil.jpg" alt="A collector profile"></div></div>
+          <div class="diapo"><div class="telefono"><img src="img/cap-tienda.jpg" alt="A store on the phone"></div></div>
+          <div class="diapo-flechas">
+            <button type="button" data-paso="-1" aria-label="Previous">←</button>
+            <button type="button" data-paso="1" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LISTA DE ESPERA ============ -->
+  <section class="espera" id="waitlist">
+    <div class="wrap">
+      <div>
+        <h2 class="titulo">Be there<br>on day one<span class="punto"></span></h2>
+        <p class="lead">VEEX is launching soon in the US. Leave your email and we will let you know the day it opens. No spam, just the launch.</p>
+      </div>
+      <div>
+        <form class="form-espera" id="form-espera" novalidate>
+          <input type="email" name="email" placeholder="you@email.com" aria-label="Email" autocomplete="email" required maxlength="200">
+          <input class="trampa" type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-morado" type="submit">Notify me</button>
+        </form>
+        <div class="form-msg" id="msg-espera" role="status"></div>
+        <p class="form-letra">We only use your email to tell you about the launch. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <div class="pie-logo"><img src="img/veex-punto-oscuro.svg" alt="VEEX" width="160" height="34"></div>
+        <p>VEEX is a product of <b>Hollow House Studios LLC</b>, Brooklyn, New York.</p>
+        <a class="pie-correo" href="mailto:support@veexapp.com">support@veexapp.com</a>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#categories">Categories</a></li><li><a href="#plans">Plans</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://instagram.com/veexapp" target="_blank" rel="noopener">Instagram</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="delete-account.html">Delete account</a></li></ul>
+      </div>
+    </div>
+    <div class="pie-fondo">
+      <span>© <span class="anio">2026</span> Hollow House Studios LLC. All rights reserved.</span>
+      <span>VEEX™, The marketplace for collectors™ and Verified Exchange™ are trademarks of Hollow House Studios LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js?v=2"></script>
 </body>
 </html>

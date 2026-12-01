@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=2">
+  <link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
 
@@ -45,12 +45,16 @@
   <section class="hero" id="home">
     <div class="wrap">
       <div>
-        <span class="pill">Launching soon · iOS, Android &amp; web</span>
         <h1>The marketplace<br>for <span class="morado">collectors</span><span class="punto"></span></h1>
         <p class="lead">Buy, sell and trade the things you collect, from vinyl and trading cards to sneakers and watches. Payments are protected until delivery, sellers get verified, and shipping labels print right from the app.</p>
         <div class="hero-botones">
           <a class="btn btn-morado" href="#waitlist">Join the waitlist</a>
           <a class="btn btn-borde" href="#how">See how it works</a>
+        </div>
+        <div class="plataformas" aria-label="Launching soon on iOS, Android and the web">
+          <div class="plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><div><small>Launching soon</small><b>iPhone</b></div></div>
+          <div class="plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1.5 17h21a10 10 0 0 0-4.9-7.5zM7 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><div><small>Launching soon</small><b>Android</b></div></div>
+          <div class="plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v13H2V4zm2 2v9h16V6H4zM8 19h8v2H8z"/></svg><div><small>Launching soon</small><b>Web</b></div></div>
         </div>
         <div class="hero-datos">
           <div><b>12</b><span>Categories</span></div>
@@ -72,11 +76,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ============ CINTA ============ -->
-  <div class="cinta" aria-hidden="true">
-    <div class="cinta-pista" id="cinta"></div>
-  </div>
 
   <!-- ============ HOW IT WORKS ============ -->
   <section id="how">
@@ -256,6 +255,11 @@
     </div>
   </section>
 
+  <!-- ============ CINTA ============ -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-pista" id="cinta"></div>
+  </div>
+
   <!-- ============ CAPTURAS ============ -->
   <section id="screens">
     <div class="wrap">
@@ -271,7 +275,7 @@
           <div class="carrusel-lista" role="tablist">
             <button type="button" class="is-on" data-diapo="0"><b>Stores on the web</b><span>A Pro store on a laptop: banner, verified seller, listings by category.</span></button>
             <button type="button" data-diapo="1"><b>Checkout</b><span>Live USPS and UPS rates and the total before you pay.</span></button>
-            <button type="button" data-diapo="2"><b>Profiles</b><span>Languages, shipping, creations and reputation at a glance.</span></button>
+            <button type="button" data-diapo="2"><b>One account</b><span>Sign in once and use VEEX on your phone and on the web.</span></button>
             <button type="button" data-diapo="3"><b>Stores on your phone</b><span>The same store, made for one hand.</span></button>
           </div>
           <div class="carrusel-barra"><i id="barra"></i></div>
@@ -279,7 +283,7 @@
         <div class="carrusel-escena">
           <div class="diapo is-on"><div class="laptop"><div class="laptop-pantalla"><img src="img/cap-compu-tienda.jpg" alt="A VEEX Pro store on desktop"></div><div class="laptop-base"></div></div></div>
           <div class="diapo"><div class="telefono"><img src="img/cap-compra.jpg" alt="Checkout with shipping options"></div></div>
-          <div class="diapo"><div class="telefono"><img src="img/cap-perfil.jpg" alt="A collector profile"></div></div>
+          <div class="diapo"><div class="telefono"><img src="img/cap-entrada.jpg" alt="VEEX sign in screen"></div></div>
           <div class="diapo"><div class="telefono"><img src="img/cap-tienda.jpg" alt="A store on the phone"></div></div>
           <div class="diapo-flechas">
             <button type="button" data-paso="-1" aria-label="Previous">←</button>
@@ -338,6 +342,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=2"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

@@ -39,14 +39,16 @@
   // ---------- cinta de categorías (se repite para que corra sin cortes) ----------
   var cinta = document.getElementById('cinta')
   if (cinta) {
-    var items = [['vinyl', 'Vinyl & CDs'], ['cards', 'Trading cards'], ['star', 'Sneakers'], ['chest', 'Your Vault'], ['trade', 'Trades'],
-      ['camera', 'Retro tech'], ['coin', 'Coins'], ['shield', 'Protected'], ['truck', 'Ships with tracking'], ['check', 'Verified']]
+    // Solo servicios y extras, en desorden (Vic, 1 dic)
+    var items = [['shield', 'Protected payments'], ['globe', 'International trades'], ['chest', 'Your Vault'], ['truck', 'Shipping labels'],
+      ['check', 'Verified sellers'], ['target', 'Wishlist alerts'], ['trade', 'Trades'], ['chart', 'Seller stats'], ['chat', 'Chat & groups'],
+      ['bolt', 'Drops & preorders'], ['gallery', 'Gallery'], ['fire', 'Bumps'], ['medalPlus', 'Medals'], ['market', 'Pro stores']]
     var html = items.map(function (x) { return '<div class="cinta-item"><img src="img/px-' + x[0] + '.svg" alt="">' + x[1] + '</div>' }).join('')
     cinta.innerHTML = html + html
   }
 
   // ---------- How it works: pestañas ----------
-  var fotos = { buy: ['img/cap-compra.jpg', 'VEEX app: checkout with shipping options'], sell: ['img/cap-tienda.jpg', 'VEEX app: a seller store'], trade: ['img/cap-perfil.jpg', 'VEEX app: a collector profile'] }
+  var fotos = { buy: ['img/cap-compra.jpg', 'VEEX app: checkout with shipping options'], sell: ['img/cap-tienda.jpg', 'VEEX app: a seller store'], trade: ['img/cap-entrada.jpg', 'VEEX app: trades worldwide'] }
   var pest = document.querySelectorAll('.pestanas button'), img = document.getElementById('como-img')
   pest.forEach(function (b) {
     b.addEventListener('click', function () {

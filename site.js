@@ -48,7 +48,7 @@
   }
 
   // ---------- How it works: pestañas ----------
-  var fotos = { buy: ['img/cap-compra.jpg', 'VEEX app: checkout with shipping options'], sell: ['img/cap-tienda.jpg', 'VEEX app: a seller store'], trade: ['img/cap-entrada.jpg', 'VEEX app: trades worldwide'] }
+  var fotos = { buy: ['img/cap-compra.jpg?v=3', 'VEEX app: checkout with shipping options'], sell: ['img/cap-tienda.jpg?v=3', 'VEEX app: a seller store'], trade: ['img/cap-entrada.jpg?v=3', 'VEEX app: trades worldwide'] }
   var pest = document.querySelectorAll('.pestanas button'), img = document.getElementById('como-img')
   pest.forEach(function (b) {
     b.addEventListener('click', function () {

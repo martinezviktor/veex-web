@@ -57,7 +57,8 @@ section { padding: 120px 0; border-top: 1px solid var(--border); position: relat
 .pill { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--green); color: var(--green); font: 700 12px 'Jost', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; padding: 8px 14px; }
 .pill::before { content: ''; width: 8px; height: 8px; background: var(--green); animation: parpadeo 1.4s steps(2, start) infinite; }
 @keyframes parpadeo { to { visibility: hidden; } }
-.hero-botones { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 38px; }
+.hero-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 38px; max-width: 600px; }
+.hero-botones .btn { padding: 0 12px; }
 .hero-datos { display: flex; gap: 36px; margin-top: 54px; padding-top: 28px; border-top: 1px solid var(--border); flex-wrap: wrap; }
 .hero-datos b { display: block; font: 900 30px 'Archivo', sans-serif; }
 .hero-datos span { font-size: 13px; color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
@@ -278,9 +279,9 @@ section { padding: 120px 0; border-top: 1px solid var(--border); position: relat
 }
 
 /* Lanzamiento en las 3 plataformas (Vic, 1 dic: el aviso va debajo de los botones, más visible) */
-.plataformas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; max-width: 520px; }
+.plataformas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; max-width: 600px; }
 .plataforma { display: flex; align-items: center; gap: 10px; border: 1px solid #333; background: var(--bg2); padding: 10px 12px; min-width: 0; }
 .plataforma svg { width: 24px; height: 24px; fill: #fff; flex: none; }
 .plataforma small { display: block; font: 700 9px 'Jost', sans-serif; letter-spacing: 1.5px; white-space: nowrap; text-transform: uppercase; color: var(--green); }
 .plataforma b { display: block; font: 800 15px 'Jost', sans-serif; letter-spacing: .5px; line-height: 1.2; }
-@media (max-width: 480px) { .plataformas { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .plataformas, .hero-botones { grid-template-columns: 1fr; } }

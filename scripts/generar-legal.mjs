@@ -71,7 +71,6 @@ const html = (p) => `<!doctype html>
   </header>
   <main>
     <div data-en>
-      <div class="borrador">Draft — under legal review. This document may change before VEEX launches.</div>
       <h1>${p.titulo}</h1>
       <div class="sub">Last updated: ${textos.ACTUALIZADO}</div>${seccion(p.en)}
     </div>

@@ -1,5 +1,12 @@
 // veexapp.com — interacción de la portada (1 dic 2026). Sin librerías.
 (function () {
+  // Auditoría 11 dic (R5-05): GitHub Pages no deja mandar X-Frame-Options. Si otra página mete esta dentro de un
+  // marco (para engañar con la lista de espera o el formulario de contacto), no se muestra y se abre sola afuera.
+  if (window.top !== window.self) {
+    document.documentElement.style.display = 'none'
+    try { window.top.location = window.location.href } catch (e) { /* el otro sitio no deja: queda en blanco */ }
+    return
+  }
   var SUPA = 'https://btnrudwrkaaawvimpcqm.supabase.co/rest/v1/'
   var LLAVE = 'sb_publishable__uzP0kRmHqjKtB4Pj9F59g_wF1PcLzt'   // llave pública (la misma que usa la app)
 

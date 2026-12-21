@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEEX · The marketplace for collectors</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=8">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon-64.png?v=8">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#0a0a0a; --negro2:#141414; --negro3:#1c1c1c; --linea:#2a2a2a;
+  --blanco:#ffffff; --gris:#a3a3a3; --gris2:#5c5c5c;
+  --morado:#7C3AED; --morado-osc:#4c1d95; --lila:#c4b5fd; --verde:#00C389;
+  --titulo:'Archivo','Jost',sans-serif; --cuerpo:'Jost',sans-serif;
+  --pad:72px;
+  --suave-ease:cubic-bezier(.2,.9,.1,1);
+  /* tema negro (por defecto) */
+  --fondo:var(--negro); --tinta:var(--blanco); --suave:var(--gris); --apagado:var(--gris2);
+  --sombra:var(--morado); --acento:var(--morado); --boton:var(--morado);
+}
+body[data-tema="morado"]{
+  --fondo:var(--morado); --suave:#ece3ff; --apagado:#b49af3;
+  --sombra:var(--negro); --acento:var(--negro); --boton:var(--negro);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background-color:var(--fondo);color:var(--tinta);font-family:var(--cuerpo);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--lila);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 28px;font:600 17px var(--cuerpo);border:0;color:var(--blanco);background:var(--boton);box-shadow:5px 5px 0 var(--tinta);transition:transform .25s var(--suave-ease),background-color .8s var(--suave-ease)}
+.btn:hover{transform:translate(-3px,-3px)}
+.btn-l{background:transparent;box-shadow:inset 0 0 0 2px var(--tinta)}
+.chico{font:400 15px var(--cuerpo);color:var(--suave);transition:color .8s}
+h1{font:900 100px/.9 var(--titulo);letter-spacing:-4px}
+h2{font:900 92px/.92 var(--titulo);letter-spacing:-3.5px;overflow-wrap:break-word}
+.p{display:inline-block;width:.2em;height:.2em;background:var(--acento);margin-left:.05em;transition:background-color .8s}
+.txt{font:400 21px/1.5 var(--cuerpo);color:var(--suave);max-width:30em;transition:color .8s}
+
+/* títulos que suben palabra por palabra */
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.pal>span{display:inline-block;transition:transform 1s var(--suave-ease)}
+.js .titulo:not(.ve) .pal>span{transform:translateY(105%)}
+
+/* ---------- barra de arriba: dos piezas que flotan ---------- */
+.top{position:fixed;inset:20px var(--pad) auto var(--pad);z-index:30;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.top>*{pointer-events:auto}
+.marca{display:flex;align-items:center;height:56px;padding:0 20px;background:var(--negro);box-shadow:0 0 0 2px var(--blanco)}
+.marca img{height:26px;display:block}
+html{scroll-behavior:smooth}
+/* tarjetitas de colector que cuelgan */
+.colgantes{position:fixed;top:0;right:var(--pad);z-index:30;display:flex;gap:14px;align-items:flex-start}
+.cuelga{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-40px;transform-origin:50% 0;will-change:transform}
+.cuelga .tira{transition:transform .7s cubic-bezier(.3,1.5,.5,1);display:flex;flex-direction:column;align-items:center}
+.cuelga.on .tira{transform:translateY(14px)}
+.hilo{width:2px;background:var(--blanco)}
+.pinza{display:flex;flex-direction:column;align-items:center;margin-top:-1px;z-index:1}
+.pinza::before{content:"";width:12px;height:6px;background:#8a8a8a}
+.pinza::after{content:"";width:34px;height:12px;background:#b5b5b5;box-shadow:inset 0 -4px 0 #6b6b6b}
+.mini{width:100px;margin-top:-5px;background:var(--negro);color:var(--blanco);box-shadow:0 0 0 2px var(--blanco),5px 5px 0 var(--sombra);display:flex;flex-direction:column;transition:box-shadow .5s}
+.mini .cab{background:var(--blanco);color:var(--negro);display:flex;justify-content:space-between;align-items:center;padding:6px 7px 5px}
+.mini .cab img{height:9px;display:block}
+.mini .cab b{font:800 8px var(--titulo);letter-spacing:.03em}
+.mini .cu{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 6px 9px}
+.mini .av{width:36px;height:36px;background:var(--negro2);box-shadow:inset 0 0 0 2px var(--morado);display:flex;align-items:center;justify-content:center;transition:background-color .4s}
+.mini .av img{width:24px;height:24px;image-rendering:pixelated}
+.mini .nm{font:800 13px var(--titulo);letter-spacing:-.2px}
+.cuelga.on .av{background:var(--morado)}
+.cuelga.app .mini{width:114px}
+.cuelga.app .av{background:var(--morado);box-shadow:none}
+.cuelga:focus-visible{outline:none}
+.cuelga:focus-visible .mini{box-shadow:0 0 0 3px var(--lila),5px 5px 0 var(--sombra)}
+
+/* ---------- tarjeta de colector ---------- */
+.tj{position:absolute;width:24.5em;background:var(--negro);box-shadow:0 0 0 .125em var(--blanco),1.1em 1.1em 0 var(--sombra);transition:box-shadow .8s}
+.tj-cab{background:var(--blanco);display:flex;align-items:center;justify-content:space-between;padding:1.1em 1.4em}
+.tj-cab img{height:1.5em;display:block}
+.tj-no{text-align:right;color:var(--negro);display:flex;flex-direction:column;gap:.15em}
+.tj-no span{font:500 .75em var(--cuerpo);color:#525252}
+.tj-no b{font:800 1.4em/1 var(--titulo);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tj-cuerpo{padding:2em 1.5em 1.4em;display:flex;flex-direction:column;align-items:center;gap:.6em;color:var(--blanco)}
+.tj-av{width:8.25em;height:8.25em;background:var(--negro2);box-shadow:inset 0 0 0 .19em var(--morado);display:flex;align-items:center;justify-content:center;margin-bottom:.5em}
+.tj-av img{width:6em;height:6em;image-rendering:pixelated}
+.tj-av.vacio{box-shadow:none;outline:.19em dashed var(--gris2);outline-offset:-.19em}
+.tj-av.vacio img{opacity:.22;filter:grayscale(1)}
+.tj-nom{font:800 1.75em var(--titulo);letter-spacing:-.02em}
+.tj-nom .cur{display:inline-block;width:.08em;height:.9em;background:var(--morado);margin-left:.06em;vertical-align:-.08em}
+.tj-pais{font:400 1em var(--cuerpo);color:var(--gris)}
+.tj-cats{display:grid;grid-template-columns:repeat(6,3em);gap:.5em;margin-top:.8em}
+.tj-cats span{width:3em;height:3em;display:flex;align-items:center;justify-content:center;background:var(--negro2)}
+.tj-cats span.v{background:transparent;outline:.12em dashed var(--gris2);outline-offset:-.12em;color:var(--gris2);font:500 1.4em/1 var(--cuerpo);width:2.14em;height:2.14em}
+.tj-cats img{width:1.75em;height:1.75em;image-rendering:pixelated}
+.xp{align-self:stretch;display:flex;flex-direction:column;gap:.45em;margin-top:1.1em}
+.xp div{height:.4em;background:var(--negro2);box-shadow:inset 0 0 0 1px var(--linea)}
+.xp div i{display:block;height:100%;width:38%;background:var(--morado);transition:width 1.4s var(--suave-ease) 1.3s}
+.xp p{display:flex;justify-content:space-between;font:600 .85em var(--cuerpo);color:var(--lila);font-variant-numeric:tabular-nums}
+.sello{position:absolute;left:-2.4em;top:8.6em;transform:rotate(-6deg);z-index:2;background:var(--morado);color:var(--blanco);box-shadow:0 0 0 .12em var(--blanco),.3em .3em 0 var(--blanco);padding:.45em .8em;display:flex;flex-direction:column;line-height:1.05}
+.sello span{font:500 .72em var(--cuerpo)}
+.sello b{font:800 1.1em var(--titulo);font-variant-numeric:tabular-nums}
+
+/* ---------- portada ---------- */
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden}
+.hero .texto{position:absolute;left:var(--pad);top:170px;width:620px;display:flex;flex-direction:column;gap:26px;z-index:3}
+.hero h1{font-size:96px;letter-spacing:-4px}
+.hero .sub{font:400 20px/1.45 var(--cuerpo);color:var(--suave);max-width:500px}
+.reclamar{display:flex;align-items:stretch;width:520px}
+.campo{flex:1;height:56px;display:flex;align-items:center;padding:0 0 0 18px;background:var(--negro2);box-shadow:inset 0 0 0 2px var(--blanco);font:600 19px var(--cuerpo)}
+.campo i{font-style:normal;color:var(--gris)}
+.campo input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--blanco);font:600 19px var(--cuerpo);caret-color:var(--morado);padding-left:2px}
+.campo input::placeholder{color:var(--gris)}
+.campo:focus-within{box-shadow:inset 0 0 0 2px var(--morado)}
+.reclamar .btn{box-shadow:none}
+.mesa{position:absolute;right:110px;top:190px;width:441px;height:560px;will-change:transform}
+.hero .tj{font-size:18px;left:0;top:0;transform:rotate(-4deg)}
+.hero .anim{transition:opacity .6s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.js .hero:not(.armada) .anim{opacity:0;transform:translateY(18px) scale(.9)}
+.js .hero:not(.armada) .xp div i{width:0}
+.js .hero:not(.armada) .sello{transform:rotate(-30deg) scale(1.6)}
+
+/* ---------- secciones fijas ---------- */
+.fija{position:relative}
+.fija .pega{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* vender */
+.venta{height:360vh}
+.venta .izq{position:absolute;left:var(--pad);top:180px;width:520px;display:flex;flex-direction:column;gap:40px}
+.pasos{display:flex;flex-direction:column;gap:20px}
+.paso b{display:flex;align-items:center;font:800 34px var(--titulo);letter-spacing:-.8px;color:var(--apagado);transform:translateX(-30px);transition:color .5s,transform .6s var(--suave-ease)}
+.paso b::before{content:"";display:inline-block;width:14px;height:14px;background:var(--tinta);margin-right:16px;transform:scale(0);transition:transform .5s var(--suave-ease);flex:none}
+.paso p{font:400 18px/1.5 var(--cuerpo);color:var(--suave);max-width:26em;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--suave-ease),opacity .5s,margin .6s var(--suave-ease)}
+.paso.on b{color:var(--tinta);transform:none}
+.paso.on b::before{transform:scale(1)}
+.paso.on p{max-height:90px;opacity:1;margin-top:8px}
+.panel{position:absolute;right:var(--pad);top:185px;width:540px;height:470px;background:var(--negro2);box-shadow:0 0 0 2px var(--blanco),14px 14px 0 var(--negro);overflow:hidden;color:var(--blanco);will-change:transform}
+.carril{position:absolute;inset:0;will-change:transform}
+.vista{position:absolute;left:0;right:0;height:470px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.vista[data-i="1"]{top:470px}.vista[data-i="2"]{top:940px}
+.v-cab{display:flex;justify-content:space-between;align-items:center;font:600 15px var(--cuerpo);color:var(--gris)}
+.v-cab b{font:800 22px var(--titulo);color:var(--blanco)}
+.pieza{display:flex;gap:20px;align-items:center}
+.pieza .foto{width:120px;height:120px;background:var(--negro3);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--linea)}
+.pieza .foto img{width:72px;height:72px;image-rendering:pixelated}
+.pieza strong{display:block;font:800 24px var(--titulo)}
+.pieza span{font:400 16px var(--cuerpo);color:var(--gris)}
+.campo2{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 18px;background:var(--negro);box-shadow:inset 0 0 0 2px var(--linea);font:500 17px var(--cuerpo)}
+.campo2 span{color:var(--gris)}
+.campo2.precio{box-shadow:inset 0 0 0 2px var(--morado)}
+.campo2.precio b{font:800 26px var(--titulo);font-variant-numeric:tabular-nums}
+.campo2.precio b i{display:inline-block;width:2px;height:24px;background:var(--morado);margin-left:3px;vertical-align:-3px}
+.vendido{background:var(--morado);padding:16px 18px;font:600 18px var(--cuerpo);display:flex;align-items:center;gap:12px}
+.vendido img{width:28px;height:28px;image-rendering:pixelated}
+.etiq{align-self:center;width:330px;background:var(--blanco);color:var(--negro);padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--morado-osc);will-change:transform}
+.etiq .e1{display:flex;justify-content:space-between;font:800 16px var(--titulo)}
+.etiq .e2{font:500 14px var(--cuerpo);color:#404040}
+.etiq .barras{height:54px;background:repeating-linear-gradient(90deg,var(--negro) 0 3px,transparent 3px 5px,var(--negro) 5px 6px,transparent 6px 10px,var(--negro) 10px 14px,transparent 14px 16px)}
+.etiq .e3{font:600 14px var(--cuerpo);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.cuenta div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--linea);font:400 18px var(--cuerpo);color:var(--gris);font-variant-numeric:tabular-nums}
+.cuenta div b{color:var(--blanco);font-weight:500}
+.cuenta .total{border:0;padding-top:22px;align-items:baseline}
+.cuenta .total span{color:var(--blanco);font:600 20px var(--cuerpo)}
+.cuenta .total b{font:900 56px var(--titulo);letter-spacing:-2px;color:var(--blanco)}
+.banco{font:400 15px/1.5 var(--cuerpo);color:var(--gris)}
+
+/* pago protegido: número gigante */
+.prot{height:340vh}
+.prot .pega{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center}
+.prot .quien{font:500 20px var(--cuerpo);color:var(--suave);height:28px;overflow:hidden}
+.prot .quien span{display:block;height:28px;line-height:28px}
+.grande{display:flex;align-items:flex-end;gap:24px;will-change:transform}
+.grande b{font:900 300px/.8 var(--titulo);letter-spacing:-14px;font-variant-numeric:tabular-nums}
+.candado{position:relative;width:110px;height:110px;background:var(--morado);margin-bottom:6px;box-shadow:0 0 0 0 var(--tinta);will-change:transform}
+.candado img{position:absolute;left:19px;top:19px;width:72px;height:72px;image-rendering:pixelated;will-change:transform,opacity}
+.estado{height:72px;overflow:hidden}
+.estado .rollo{will-change:transform}
+.estado span{display:block;height:72px;font:900 64px/72px var(--titulo);letter-spacing:-2.5px}
+.barras5{display:flex;gap:8px}
+.barras5 div{width:110px;display:flex;flex-direction:column;gap:10px;font:500 15px var(--cuerpo);color:var(--apagado);transition:color .3s}
+.barras5 div.on{color:var(--tinta)}
+.barras5 i{display:block;height:6px;background:var(--linea);position:relative;overflow:hidden}
+.barras5 i::after{content:"";position:absolute;inset:0;background:var(--morado);transform-origin:left;transform:scaleX(var(--f,0))}
+.prot .nota48{font:400 18px var(--cuerpo);color:var(--suave);max-width:34em}
+/* trade */
+.trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:200px var(--pad);max-width:1440px;margin:0 auto}
+.trade .izq{display:flex;flex-direction:column;gap:28px}
+.cambio{position:relative;height:420px}
+.cambio .lado{position:absolute;top:40px;width:230px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cambio .lado.a{left:0}.cambio .lado.b{right:0}
+.cambio .quien{font:800 22px var(--titulo);text-align:center}
+.cambio .quien small{display:block;font:400 15px var(--cuerpo);color:var(--suave)}
+.cambio .ficha{width:150px;height:150px;background:var(--negro2);box-shadow:0 0 0 2px var(--blanco),8px 8px 0 var(--sombra)}
+.cambio .vuela{position:absolute;top:73px;width:84px;height:84px;image-rendering:pixelated;will-change:transform}
+.cambio .vuela.x{left:73px}.cambio .vuela.y{right:73px}
+.cambio .flecha{position:absolute;left:50%;top:89px;margin-left:-26px;width:52px;height:52px;image-rendering:pixelated;will-change:transform}
+.cambio .ok{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:600 18px var(--cuerpo);color:var(--suave)}
+.cambio .ok b{color:var(--tinta);font-weight:700}
+
+/* categorías */
+.cats{padding:160px var(--pad);max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+.cats .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px}
+.sticker{aspect-ratio:1/1;background:var(--negro2);color:var(--blanco);box-shadow:0 0 0 2px var(--blanco),6px 6px 0 var(--sombra);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:500 15px var(--cuerpo);text-align:center;padding:10px;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+.sticker img{width:56px;height:56px;image-rendering:pixelated;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.sticker:hover img{transform:scale(1.18) rotate(-6deg)}
+.js .cats:not(.vista-ya) .sticker{opacity:0;transform:translateY(80px) rotate(10deg) scale(.8)}
+
+/* planes */
+.planes{padding:160px var(--pad);max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.tabla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.plan{padding:36px;display:flex;flex-direction:column;gap:14px;background:var(--negro);color:var(--blanco);box-shadow:0 0 0 2px var(--blanco);transition:transform .9s var(--suave-ease),opacity .6s}
+.plan.dest{background:var(--blanco);color:var(--negro);box-shadow:0 0 0 2px var(--blanco),10px 10px 0 var(--negro)}
+.js .planes:not(.vista-ya) .plan{opacity:0;transform:translateY(90px)}
+.plan h3{font:800 26px var(--titulo)}
+.plan .precio{font:900 56px/1 var(--titulo);letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.plan .precio small{font:400 17px var(--cuerpo);letter-spacing:0;color:var(--gris)}
+.plan.dest .precio small,.plan.dest p{color:#404040}
+.plan .fee{font:600 17px var(--cuerpo);padding:12px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.plan.dest .fee{border-color:#d4d4d4}
+.plan p{font:400 16px/1.5 var(--cuerpo);color:var(--gris)}
+.nota{font:400 15px var(--cuerpo);color:var(--suave)}
+
+/* final */
+.final{padding:160px var(--pad) 140px;max-width:1440px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.final h2{font-size:150px;letter-spacing:-6px}
+.fila2{display:flex;align-items:stretch;width:1000px;max-width:100%;margin-top:24px;box-shadow:0 0 0 3px var(--tinta),12px 12px 0 var(--sombra);transition:box-shadow .8s}
+.fila2 .campo2{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:0 28px;height:96px;background:var(--negro2);font:800 40px var(--titulo);letter-spacing:-1px;cursor:text}
+.fila2 .campo2 i{font-style:normal;color:var(--gris2)}
+.fila2 .campo2 input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--blanco);font:800 40px var(--titulo);letter-spacing:-1px;caret-color:var(--morado)}
+.fila2 .campo2 input::placeholder{color:var(--gris2)}
+.fila2 .campo2:focus-within{box-shadow:inset 0 0 0 3px var(--morado)}
+.fila2 .elige{display:flex}
+.fila2 .elige a{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 30px;font:800 24px var(--titulo);color:var(--blanco);transition:transform .25s var(--suave-ease)}
+.fila2 .elige a small{font:500 14px var(--cuerpo)}
+.fila2 .elige a.and{background:var(--morado)}
+.fila2 .elige a.web{background:var(--blanco);color:var(--negro)}
+.fila2 .elige a.web small{color:#525252}
+.fila2 .elige a:hover{transform:translateY(-4px)}
+.fila2 .elige a:focus-visible{outline:3px solid var(--morado);outline-offset:3px}
+.pie{border-top:1px solid var(--linea);padding:28px var(--pad);display:flex;justify-content:space-between;gap:20px;font:400 14px var(--cuerpo);color:var(--gris)}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  :root{--pad:16px}
+  h2{font-size:40px;letter-spacing:-1.5px}
+  .txt{font-size:17px}
+  .top{inset:14px var(--pad) auto var(--pad)}
+  .marca{height:44px;padding:0 13px}
+  .marca img{height:18px}
+  .colgantes{gap:5px}
+  .cuelga{margin-top:-36px}
+  .cuelga:nth-child(1) .hilo{height:40px!important}.cuelga:nth-child(2) .hilo{height:48px!important}.cuelga:nth-child(3) .hilo{height:36px!important}.cuelga:nth-child(4) .hilo{height:44px!important}.cuelga:nth-child(5) .hilo{height:52px!important}
+  .cuelga.on .tira{transform:translateY(10px)}
+  .pinza::before{width:8px;height:4px}.pinza::after{width:22px;height:8px;box-shadow:inset 0 -3px 0 #6b6b6b}
+  .mini,.cuelga.app .mini{width:40px;margin-top:-4px;box-shadow:0 0 0 2px var(--blanco),3px 3px 0 var(--sombra)}
+  .mini .cab{justify-content:center;padding:4px}
+  .mini .cab img{height:6px}
+  .mini .cab b{display:none}
+  .mini .cu{padding:5px 4px 6px}
+  .mini .av{width:28px;height:28px}
+  .mini .av img{width:18px;height:18px}
+  .mini .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .hero{height:auto;min-height:100svh;padding:124px var(--pad) 72px}
+  .hero .texto{position:static;width:auto;gap:20px}
+  .hero h1{font-size:44px;letter-spacing:-1.8px}
+  .hero .sub{font-size:17px}
+  .reclamar{width:100%;flex-direction:column;gap:10px}
+  .campo{flex:none;height:54px}
+  .reclamar .btn{justify-content:center;box-shadow:4px 4px 0 var(--tinta)}
+  .mesa{position:relative;right:auto;top:auto;width:270px;height:356px;margin:56px auto 0}
+  .hero .tj{font-size:11px}
+
+  .fija .pega{height:100svh}
+  .venta .pega{display:flex;flex-direction:column;gap:22px;padding:120px var(--pad) 0}
+  .venta .izq{position:static;width:auto;gap:18px}
+  .pasos{gap:10px}
+  .paso b{font-size:22px;letter-spacing:-.4px;transform:translateX(-16px)}
+  .paso b::before{width:10px;height:10px;margin-right:10px}
+  .paso p{font-size:15px}
+  .paso.on p{margin-top:4px}
+  .panel{position:relative;right:auto;top:auto;flex:none;box-shadow:0 0 0 2px var(--blanco),10px 10px 0 var(--negro)}
+
+  .prot .pega{gap:20px;padding:0 var(--pad)}
+  .prot .quien{font-size:16px;height:24px}
+  .prot .quien span{height:24px;line-height:24px}
+  .grande{gap:12px}
+  .grande b{font-size:118px;letter-spacing:-5px}
+  .candado{width:52px;height:52px;margin-bottom:2px}
+  .candado img{left:9px;top:9px;width:34px;height:34px}
+  .estado{height:40px}
+  .estado span{height:40px;font-size:32px;line-height:40px;letter-spacing:-1px}
+  .barras5{gap:5px;width:100%}
+  .barras5 div{flex:1;width:auto;font-size:12px;gap:8px}
+  .prot .nota48{font-size:15px}
+
+  .trade{grid-template-columns:minmax(0,1fr);gap:24px;padding:120px var(--pad) 100px}
+  .cambio{height:300px}
+  .cambio .lado{top:20px;width:140px}
+  .cambio .ficha{width:110px;height:110px;box-shadow:0 0 0 2px var(--blanco),6px 6px 0 var(--sombra)}
+  .cambio .quien{font-size:18px}
+  .cambio .quien small{font-size:13px}
+  .cambio .vuela{top:43px;width:64px;height:64px}
+  .cambio .vuela.x{left:38px}.cambio .vuela.y{right:38px}
+  .cambio .flecha{top:55px;margin-left:-20px;width:40px;height:40px}
+  .cambio .ok{bottom:0;font-size:16px}
+
+  .cats{padding:110px var(--pad);gap:40px}
+  .cats .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+  .sticker{font-size:13px;gap:8px;padding:6px;box-shadow:0 0 0 2px var(--blanco),4px 4px 0 var(--sombra)}
+  .sticker img{width:40px;height:40px}
+
+  .planes{padding:110px var(--pad);gap:36px}
+  .tabla{grid-template-columns:minmax(0,1fr);gap:20px}
+  .plan{padding:26px 24px;gap:12px}
+  .plan.dest{box-shadow:0 0 0 2px var(--blanco),8px 8px 0 var(--negro);margin-right:8px}
+  .plan .precio{font-size:46px}
+
+  .final{padding:110px var(--pad) 90px;gap:24px}
+  .final h2{font-size:64px;letter-spacing:-2.5px}
+  .fila2{flex-direction:column;width:calc(100% - 8px);margin-top:8px;box-shadow:0 0 0 3px var(--tinta),8px 8px 0 var(--sombra)}
+  .fila2 .campo2{flex:none;height:72px;padding:0 20px;font-size:30px}
+  .fila2 .campo2 input{font-size:30px}
+  .fila2 .elige a{flex:1;height:72px;padding:0 18px;font-size:22px}
+  .pie{flex-direction:column;padding:24px var(--pad) 32px;gap:8px}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-tema="negro">
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="top" id="top">
+  <a class="marca" href="#hero"><img src="veex-punto-oscuro.svg" alt="VEEX"></a>
+</header>
+<nav class="colgantes" id="colgantes" aria-label="Sections">
+  <a class="cuelga" href="#venta"><span class="tira"><i class="hilo" style="height:48px"></i><i class="pinza"></i><span class="mini"><span class="cab"><img src="veex-punto-claro.svg" alt=""><b>SELL</b></span><span class="cu"><span class="av"><img src="px/px-market.svg" alt=""></span><span class="nm">Sell</span></span></span></span></a>
+  <a class="cuelga" href="#prot"><span class="tira"><i class="hilo" style="height:58px"></i><i class="pinza"></i><span class="mini"><span class="cab"><img src="veex-punto-claro.svg" alt=""><b>SAFETY</b></span><span class="cu"><span class="av"><img src="px/px-shield.svg" alt=""></span><span class="nm">Safety</span></span></span></span></a>
+  <a class="cuelga" href="#trade"><span class="tira"><i class="hilo" style="height:44px"></i><i class="pinza"></i><span class="mini"><span class="cab"><img src="veex-punto-claro.svg" alt=""><b>TRADE</b></span><span class="cu"><span class="av"><img src="px/px-trade.svg" alt=""></span><span class="nm">Trade</span></span></span></span></a>
+  <a class="cuelga" href="#planes"><span class="tira"><i class="hilo" style="height:54px"></i><i class="pinza"></i><span class="mini"><span class="cab"><img src="veex-punto-claro.svg" alt=""><b>PLANS</b></span><span class="cu"><span class="av"><img src="px/px-star.svg" alt=""></span><span class="nm">Plans</span></span></span></span></a>
+  <a class="cuelga app" href="#final"><span class="tira"><i class="hilo" style="height:64px"></i><i class="pinza"></i><span class="mini"><span class="cab"><img src="veex-punto-claro.svg" alt=""><b>40H-A79</b></span><span class="cu"><span class="av"><img src="px/avatar-hombre.svg" alt=""></span><span class="nm">Get the app</span></span></span></span></a>
+</nav>
+
+<section class="hero" id="hero" data-tema="negro">
+  <div class="texto">
+    <h1 class="titulo ve">Buy, sell and trade what you collect<span class="p"></span></h1>
+    <p class="sub">VEEX is the marketplace for collectors. Your payment is held until the item is in your hands.</p>
+    <div class="reclamar"><label class="campo"><i>@</i><input id="nombre" placeholder="yourname" maxlength="18" aria-label="Your collector name" autocomplete="off"></label><a class="btn" href="#final">Claim your card</a></div>
+    <p class="chico">Free on Android and the web. iPhone coming soon.</p>
+  </div>
+  <div class="mesa" id="mesa">
+    <div class="tj">
+      <div class="sello anim"><span>Founder</span><b>No. 000001</b></div>
+      <div class="tj-cab"><img src="veex-punto-claro.svg" alt=""><div class="tj-no"><span>Collector code</span><b>40H-A79</b></div></div>
+      <div class="tj-cuerpo">
+        <div class="tj-av anim"><img src="px/avatar-hombre.svg" alt=""></div>
+        <div class="tj-nom anim">@<span id="nomTj">yourname</span><span class="cur"></span></div>
+        <div class="tj-pais anim">Brooklyn, NY</div>
+        <div class="tj-cats"><span class="anim"><img src="px/px-cards.svg" alt=""></span><span class="anim"><img src="px/px-vinyl.svg" alt=""></span><span class="anim"><img src="px/px-sneaker.svg" alt=""></span><span class="v anim">+</span><span class="v anim">+</span><span class="v anim">+</span></div>
+        <div class="xp anim"><div><i></i></div><p><span>Lvl 1</span><span>38 / 100 to Lvl 2</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fija venta" id="venta" data-tema="morado"><div class="pega">
+  <div class="izq">
+    <h2 class="titulo">Sell it in three moves<span class="p"></span></h2>
+    <div class="pasos">
+      <div class="paso on"><b>List it</b><p>Photos, condition and the details collectors ask for in each category.</p></div>
+      <div class="paso"><b>Ship it</b><p>When it sells, print the label from the app. Tracking is added for you.</p></div>
+      <div class="paso"><b>Get paid</b><p>Once delivery is confirmed, the money goes to your bank through Stripe.</p></div>
+    </div>
+  </div>
+  <div class="panel" id="panel"><div class="carril" id="carril">
+    <div class="vista" data-i="0">
+      <div class="v-cab"><b>New listing</b><span>Music</span></div>
+      <div class="pieza"><div class="foto"><img src="px/px-vinyl.svg" alt=""></div><div><strong>Your record</strong><span>Original pressing</span></div></div>
+      <div class="campo2"><span>Condition</span>Near Mint</div>
+      <div class="campo2"><span>Shipping</span>USPS or UPS</div>
+      <div class="campo2 precio"><span>Price</span><b><span id="precio">$120</span><i></i></b></div>
+    </div>
+    <div class="vista" data-i="1">
+      <div class="v-cab"><b>Order</b><span>Paid and protected</span></div>
+      <div class="vendido"><img src="px/px-check.svg" alt="">Sold to @recordhunter</div>
+      <div class="etiq" id="etiq">
+        <div class="e1"><span>USPS Ground Advantage</span><span>1 lb</span></div>
+        <div class="e2">To @recordhunter, Austin, TX</div>
+        <div class="barras"></div>
+        <div class="e3">9400 1118 9922 3456 7811 04</div>
+      </div>
+    </div>
+    <div class="vista" data-i="2">
+      <div class="v-cab"><b>Payout</b><span>Delivered</span></div>
+      <div class="cuenta">
+        <div><span>Sale</span><b>$120.00</b></div>
+        <div><span>VEEX fee (10%)</span><b>-$12.00</b></div>
+        <div><span>Card processing</span><b>-$3.78</b></div>
+        <div class="total"><span>You get</span><b id="pago">$104.22</b></div>
+      </div>
+      <p class="banco">Paid to your bank after the buyer confirms delivery. Pro sellers pay 6%.</p>
+    </div>
+  </div></div>
+</div></section>
+
+<section class="fija prot" id="prot" data-tema="negro"><div class="pega">
+  <p class="quien"><span class="rollo2" id="quien"><span>You paid @seller</span><span>@seller got paid</span></span></p>
+  <div class="grande" id="grande"><b id="monto">$120</b><div class="candado" id="candado"><img id="escudo" src="px/px-shield.svg" alt=""><img id="chulo" src="px/px-check.svg" alt="" style="opacity:0"></div></div>
+  <div class="estado"><div class="rollo" id="rollo"><span>Paid.</span><span>Held by VEEX.</span><span>Shipped.</span><span>Delivered.</span><span>Paid to the seller.</span></div></div>
+  <div class="barras5" id="barras5"><div><i></i>Paid</div><div><i></i>Held</div><div><i></i>Shipped</div><div><i></i>Delivered</div><div><i></i>Released</div></div>
+  <p class="nota48">The money waits with VEEX until the item is in your hands. You have 48 hours after delivery to report a problem.</p>
+</div></section>
+
+<section class="trade" id="trade" data-tema="morado">
+  <div class="izq">
+    <h2 class="titulo">Or skip the money. Trade<span class="p"></span></h2>
+    <p class="txt">Offer pieces from your collection for something you want. Agree in chat, both ship, both leave a review. Trades work with collectors anywhere in the world.</p>
+  </div>
+  <div class="cambio" id="cambio">
+    <div class="lado a"><div class="ficha"></div><div class="quien">@you<small>gives a record</small></div></div>
+    <div class="lado b"><div class="ficha"></div><div class="quien">@cardvault<small>gives a card</small></div></div>
+    <img class="vuela x" id="vx" src="px/px-vinyl.svg" alt="">
+    <img class="vuela y" id="vy" src="px/px-cards.svg" alt="">
+    <img class="flecha" id="flecha" src="px/px-trade.svg" alt="">
+    <p class="ok" id="ok">Both pieces shipped. <b>Trade complete.</b></p>
+  </div>
+</section>
+
+<section class="cats" id="cats" data-tema="negro">
+  <h2 class="titulo">Whatever you collect<span class="p"></span></h2>
+  <div class="grid">
+    <div class="sticker"><img src="px/px-vinyl.svg" alt="">Music</div>
+    <div class="sticker"><img src="px/px-cards.svg" alt="">Cards &amp; TCG</div>
+    <div class="sticker"><img src="px/px-sneaker.svg" alt="">Sneakers</div>
+    <div class="sticker"><img src="px/px-medalPlus.svg" alt="">Sports</div>
+    <div class="sticker"><img src="px/px-star.svg" alt="">Toys &amp; Figures</div>
+    <div class="sticker"><img src="px/px-watch.svg" alt="">Watches</div>
+    <div class="sticker"><img src="px/px-gamepad.svg" alt="">Games</div>
+    <div class="sticker"><img src="px/px-book.svg" alt="">Books &amp; Comics</div>
+    <div class="sticker"><img src="px/px-coin.svg" alt="">Coins</div>
+    <div class="sticker"><img src="px/px-camera.svg" alt="">Film &amp; TV</div>
+    <div class="sticker"><img src="px/px-bolt.svg" alt="">Retro Tech</div>
+    <div class="sticker"><img src="px/px-chest.svg" alt="">General</div>
+  </div>
+</section>
+
+<section class="planes" id="planes" data-tema="morado">
+  <h2 class="titulo">Free to start<span class="p"></span></h2>
+  <div class="tabla">
+    <div class="plan"><h3>Free</h3><div class="precio">$0 <small>forever</small></div><div class="fee">10% seller fee</div><p>Buy, sell and trade in every category, with protected payments and shipping labels.</p></div>
+    <div class="plan dest"><h3>VEEX+</h3><div class="precio">$3.99 <small>a month</small></div><div class="fee">8% seller fee</div><p>14-day free trial. Payments released 48 h after delivery, wishlist alerts and an unlimited Vault.</p></div>
+    <div class="plan"><h3>Pro</h3><div class="precio">$9.99 <small>a month</small></div><div class="fee">6% seller fee</div><p>Your own store, paid to your bank the same day, drops and preorders.</p></div>
+  </div>
+  <p class="nota">Seller fees apply to protected sales (minimum $1.50). Card processing (2.9% + $0.30) is the same on every plan.</p>
+</section>
+
+<section id="final" data-tema="negro">
+  <div class="final">
+    <h2 class="titulo">Get your card<span class="p"></span></h2>
+    <div class="fila2"><label class="campo2"><i>@</i><input id="nombre2" placeholder="yourname" maxlength="18" aria-label="Your collector name" autocomplete="off"></label><div class="elige"><a class="and" href="https://play.google.com/store/apps/details?id=com.veexapp.app">Android<small>Google Play</small></a><a class="web" href="https://app.veexapp.com">Web<small>Open it now</small></a></div></div>
+    <p class="chico">Pick your name, then choose where to get VEEX. iPhone coming soon. Sales in the US; trades worldwide.</p>
+  </div>
+  <footer class="pie"><span>VEEX is a product of Hollow House Studios LLC, Brooklyn, New York.</span><span>support@veexapp.com</span></footer>
+</section>
+
+<script>
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lim = v => Math.min(1, Math.max(0, v));
+const suave = t => t * t * (3 - 2 * t);                       // entra y sale despacio
+const io = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const $ = id => document.getElementById(id);
+
+// títulos: cada palabra en su cajita para que suba
+document.querySelectorAll('.titulo').forEach(h => {
+  const p = h.querySelector('.p'); if (p) p.remove();
+  const palabras = h.textContent.trim().split(/\s+/);
+  h.innerHTML = palabras.map((w, i) => `<span class="pal"><span style="transition-delay:${i * .07}s">${w}${i === palabras.length - 1 ? '<span class="p"></span>' : ''}</span></span>`).join(' ');
+});
+const verTitulos = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('ve'); }), { threshold: .4 });
+document.querySelectorAll('.titulo').forEach(h => verTitulos.observe(h));
+
+// color de fondo: cambia según la sección que está en el medio de la pantalla
+const secciones = [...document.querySelectorAll('[data-tema]:not(body)')];
+// el fondo se mezcla de un color al otro según lo que bajas (pegado a la pantalla)
+const RGB = { negro: [10, 10, 10], morado: [124, 58, 237] };
+let topes = [];
+function pintar(){
+  const zona = innerHeight * .7, medio = y + innerHeight * .5;
+  let c = RGB[secciones[0].dataset.tema], tema = secciones[0].dataset.tema;
+  for (let i = 1; i < secciones.length; i++) {
+    const t = io(lim((medio - (topes[i] - zona / 2)) / zona));
+    if (t <= 0) break;
+    const a = c, b = RGB[secciones[i].dataset.tema];
+    c = a.map((v, k) => v + (b[k] - v) * t);
+    if (t > .5) tema = secciones[i].dataset.tema;
+  }
+  document.body.style.backgroundColor = `rgb(${c.map(Math.round).join(',')})`;
+  if (document.body.dataset.tema !== tema) document.body.dataset.tema = tema;
+}
+
+// portada: la tarjeta se arma
+const hero = $('hero');
+hero.querySelectorAll('.anim').forEach((p, i) => p.style.transitionDelay = (.2 + i * .08) + 's');
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => hero.classList.add('armada')));
+setTimeout(() => hero.classList.add('armada'), 2000);
+const inp = $('nombre'), nt = $('nomTj');
+const inp2 = $('nombre2');
+const ponerNombre = (v, otro) => { otro.value = v; nt.textContent = v.replace(/[^a-z0-9_.]/gi, '') || 'yourname'; };
+inp.addEventListener('input', () => ponerNombre(inp.value, inp2));
+inp2.addEventListener('input', () => ponerNombre(inp2.value, inp));
+
+// ----- movimiento suave: todo sigue a un "scroll suavizado" -----
+let yObj = scrollY, y = scrollY, mx = 0, my = 0, mxObj = 0, myObj = 0;
+addEventListener('scroll', () => { yObj = scrollY; arrancar(); }, { passive: true });
+addEventListener('mousemove', e => { mxObj = e.clientX / innerWidth - .5; myObj = e.clientY / innerHeight - .5; arrancar(); });
+addEventListener('resize', () => { medir(); arrancar(); });
+let medidas = {}, hRollo = 72, hQuien = 28, ladoW = 230;
+const movil = () => innerWidth <= 760;
+function medir(){
+  panel.style.zoom = '';
+  if (movil()) { const libre = innerHeight - panel.offsetTop - 24; panel.style.zoom = Math.max(.4, Math.min((innerWidth - 2 * 16 - 10) / 540, libre / 470)).toFixed(3); }
+  hRollo = rollo.firstElementChild.offsetHeight || 72; hQuien = quien.firstElementChild.offsetHeight || 28;
+  ladoW = cambio.querySelector('.lado').offsetWidth || 230;
+  topes = secciones.map(s => s.getBoundingClientRect().top + scrollY); ['venta','prot','cambio','cats','hero'].forEach(id => { const el = $(id); const r = el.getBoundingClientRect(); medidas[id] = { top: r.top + scrollY, h: el.offsetHeight }; });
+}
+const progFija = id => { const m = medidas[id]; return lim((y - m.top) / (m.h - innerHeight)); };
+
+// vender
+const pasos = [...document.querySelectorAll('.paso')], carril = $('carril'), precio = $('precio'), pago = $('pago'), etiq = $('etiq'), panel = $('panel');
+let pasoAct = -1;
+function vender(){
+  const p = progFija('venta'), seg = p * 3, k = Math.min(2, Math.floor(seg)), fr = seg - k;
+  // se queda en cada vista y luego pasa a la siguiente
+  const f = k + (k < 2 ? io(lim((fr - .62) / .38)) : 0);
+  carril.style.transform = `translateY(${-f * 470}px)`;
+  const i = Math.min(2, Math.round(f));
+  if (i !== pasoAct) { pasoAct = i; pasos.forEach((x, n) => x.classList.toggle('on', n === i)); }
+  precio.textContent = '$120'.slice(0, Math.max(1, Math.round(lim(seg / .45) * 4)));
+  const s = io(lim((seg - 1.05) / .4));
+  etiq.style.transform = `translateY(${(1 - s) * 140}px) rotate(${-2 * s + (1 - s) * 8}deg)`;
+  const g = io(lim((seg - 2.05) / .5));
+  pago.textContent = '$' + (104.22 * g).toFixed(2);
+  panel.style.transform = `rotate(${(f - 1) * -1.2}deg)`;
+}
+
+// pago protegido: número gigante, la frase de abajo va pasando
+const rollo = $('rollo'), quien = $('quien'), grande = $('grande'), candado = $('candado'), escudo = $('escudo'), chulo = $('chulo');
+const barras = [...document.querySelectorAll('#barras5 div')];
+function proteger(){
+  const p = progFija('prot'), seg = p * 5, k = Math.min(4, Math.floor(seg)), fr = seg - k;
+  const f = k + (k < 4 ? io(lim((fr - .6) / .4)) : 0);           // se queda y luego pasa
+  rollo.style.transform = `translateY(${-f * hRollo}px)`;
+  rollo.querySelectorAll('span').forEach((sp, n) => { sp.style.opacity = lim(1 - Math.abs(n - f) * 1.6); });
+  barras.forEach((b, n) => { const v = lim(f - n + 1); b.querySelector('i').style.setProperty('--f', v.toFixed(3)); b.classList.toggle('on', v > .5); });
+  const fin = lim(f - 3);                                          // del 4.º al 5.º estado
+  quien.style.transform = `translateY(${-fin * hQuien}px)`;
+  escudo.style.opacity = 1 - fin; escudo.style.transform = `scale(${1 - fin * .4}) rotate(${fin * -40}deg)`;
+  chulo.style.opacity = fin; chulo.style.transform = `scale(${.6 + fin * .4}) rotate(${(1 - fin) * 40}deg)`;
+  const entra = lim(p / .12);
+  grande.style.transform = `scale(${.85 + io(entra) * .15})`;
+  candado.style.transform = `rotate(${Math.sin(f * Math.PI) * 6}deg) translateY(${-Math.abs(Math.sin(f * Math.PI)) * 10}px)`;
+}
+
+// trade
+const cambio = $('cambio'), vx = $('vx'), vy = $('vy'), ok = $('ok'), flecha = $('flecha');
+function cruzar(){
+  const m = medidas.cambio, top = m.top - y, t = io(lim((innerHeight * .85 - top) / (innerHeight * .55)));
+  const d = cambio.offsetWidth - ladoW, arco = Math.sin(t * Math.PI) * (movil() ? 70 : 120);
+  vx.style.transform = `translate(${t * d}px,${-arco}px) rotate(${t * 360}deg)`;
+  vy.style.transform = `translate(${-t * d}px,${arco}px) rotate(${-t * 360}deg)`;
+  flecha.style.transform = `rotate(${t * 180}deg) scale(${1 + Math.sin(t * Math.PI) * .4})`;
+  ok.style.opacity = lim((t - .85) / .15);
+}
+
+// categorías: columnas a distinta velocidad
+const stickers = [...document.querySelectorAll('.sticker')];
+stickers.forEach((s, i) => { s.style.transitionDelay = (i * .05) + 's'; });
+function flotar(){
+  const m = medidas.cats, c = (y + innerHeight / 2 - (m.top + m.h / 2)) / innerHeight;
+  const nc = movil() ? 3 : 6, fz = movil() ? .5 : 1;
+  stickers.forEach((s, i) => { const col = i % nc; s.style.translate = `0 ${c * (col % 2 ? -60 : 40) * (1 + col * .15) * fz}px`; s.style.rotate = `${((i * 37) % 9 - 4) + c * (col - (nc - 1) / 2) * 3 * fz}deg`; });
+}
+
+// portada: la tarjeta sigue al mouse y se va al bajar
+const mesa = $('mesa');
+function portada(){
+  const h = lim(y / innerHeight);
+  const baja = movil() ? 40 : 180;
+  mesa.style.transform = `translate(${mx * 24}px,${my * 18 + h * baja}px) rotate(${mx * 4 + h * 10}deg) scale(${1 - h * .15})`;
+}
+
+const visto = (id, cls) => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $(id).classList.add(cls); }), { threshold: .25 }).observe($(id));
+visto('cats', 'vista-ya'); visto('planes', 'vista-ya');
+
+// tarjetitas que cuelgan: se balancean con el scroll y con el mouse
+const colg = [...document.querySelectorAll('.cuelga')];
+const giro = [-3, 2, -1.5, 3, -2];                             // cómo cuelga cada una en reposo
+const pend = colg.map(() => ({ a: 0, v: 0 }));
+colg.forEach((el, i) => {
+  el.addEventListener('mouseenter', () => { pend[i].v += (i % 2 ? -1 : 1) * 1.6; arrancar(); });
+  el.addEventListener('click', () => { pend[i].v += 3; arrancar(); });
+});
+const destinos = ['venta', 'prot', 'trade', 'planes', 'final'];
+function colgar(){
+  const vel = yObj - y;                                         // qué tan rápido estás bajando
+  pend.forEach((p, i) => {
+    p.v += -p.a * .05 - p.v * .09 + lim2(vel * .0035 * (1 + i * .15), .35);
+    p.a = lim2(p.a + p.v, 14);
+    colg[i].style.transform = `rotate(${giro[i] + p.a}deg)`;
+  });
+  const medio = innerHeight * .5;
+  const act = destinos.findIndex(id => { const r = $(id).getBoundingClientRect(); return r.top < medio && r.bottom > medio; });
+  colg.forEach((el, i) => el.classList.toggle('on', i === act));
+}
+const lim2 = (v, m) => Math.max(-m, Math.min(m, v));
+const quieto2 = () => pend.every(p => Math.abs(p.a) < .02 && Math.abs(p.v) < .02);
+
+let andando = false;
+function arrancar(){ if (!andando) { andando = true; requestAnimationFrame(paso); } }
+function paso(){
+  const k = quieto ? 1 : .09;
+  y += (yObj - y) * k; mx += (mxObj - mx) * k; my += (myObj - my) * k;
+  if (Math.abs(yObj - y) < .3) y = yObj;
+  pintar(); vender(); proteger(); cruzar(); flotar(); portada(); colgar();
+  if (y !== yObj || Math.abs(mxObj - mx) > .001 || Math.abs(myObj - my) > .001 || !quieto2()) requestAnimationFrame(paso); else andando = false;
+}
+medir(); arrancar();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { medir(); arrancar(); });
+</script>
+</body>
+</html>

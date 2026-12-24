@@ -39,6 +39,8 @@ const html = (p) => `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <script src="marco.js"></script>
   <title>${p.titulo} — VEEX</title>
   <meta name="description" content="VEEX ${p.titulo}.">
   <meta name="theme-color" content="#0a0a0a">

@@ -42,6 +42,7 @@ const html = (p) => `<!doctype html>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
   <script src="marco.js"></script>
   <title>${p.titulo} — VEEX</title>
+  <link rel="canonical" href="https://veexapp.com/${p.archivo}">
   <meta name="description" content="VEEX ${p.titulo}.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
